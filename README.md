@@ -6,8 +6,12 @@ Install with `haxelib git iiqapi https://github.com/KamaleiZestri/iiqapi`
 
 
 ## Dependencies: 
+Defined in `justfile` under `haxeDeps`:
+
 haxelib install json2object
+
 haxelib git http https://github.com/KamaleiZestri/unpromised-http 
+
 haxelib git cookiegrabber https://github.com/KamaleiZestri/cookiegrabber
 
 

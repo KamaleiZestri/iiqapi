@@ -10,7 +10,6 @@ default:
 haxeDeps:
     haxelib install json2object
     haxelib git http https://github.com/KamaleiZestri/unpromised-http 
-    # TODO need cookiegrabber dependencies...
     haxelib git cookiegrabber https://github.com/KamaleiZestri/cookiegrabber
 
 
