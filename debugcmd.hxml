@@ -1,0 +1,11 @@
+-cp cmd
+-main Main
+
+-lib toml.hx
+-lib hxargs
+-lib iiqapi
+-lib cookiegrabber
+
+--debug
+
+--hl build/cmd/iiqapi-debug.hl

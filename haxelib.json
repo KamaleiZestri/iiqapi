@@ -1,0 +1,14 @@
+{
+    "version": "0.0.0",
+    "contributors": ["KamaleiZestri"],
+    "license": "MIT",
+    "classPath": "src",
+    "name": "iiqapi",
+    "dependencies": 
+    {
+        "json2object" : "",
+        "http": "",
+        "cookiegrabber": ""
+    },
+    "releasenote": ""
+}

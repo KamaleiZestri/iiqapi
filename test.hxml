@@ -1,0 +1,20 @@
+-cp test
+-cp src
+-main LibTest
+
+-w -WStaticInitOrder
+
+--debug
+
+
+-lib utest
+-D UTEST_FAILURE_THROW
+#TODO
+-D includeHttpTraces
+
+--class-path .
+-lib json2object
+-lib http
+-lib cookiegrabber
+
+--hl build/test/LibTest.hl

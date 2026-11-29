@@ -1,0 +1,14 @@
+-cp cmd
+-main Main
+
+-lib toml.hx
+-lib hxargs
+-lib iiqapi
+-lib cookiegrabber
+
+# -D ABI=-MD
+# -D WXSTATIC
+-D HXCPP_M64
+-D HAXE_OUTPUT_FILE=iiqapi
+
+-cpp build/cmd
