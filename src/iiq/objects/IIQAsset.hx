@@ -172,6 +172,46 @@ class IIQAsset extends IIQObject
     }
 
     /**
+        Verifies the provided `assets`
+    **/
+    static public function verifyAssets(config:Config, assets:Array<IIQAsset>, verifier:IIQUser, success:Bool = true, comment:String = ""):String
+    {
+        var url = 'https://${config.instance}/api/v1.0/assets/bulk/verify';
+
+        var assetIds = new Array<String>();
+        for (asset in assets)
+            assetIds.push(asset.assetId);
+
+        var postData = '
+        {
+            "AssetIds": ${Json.stringify(assetIds)},
+
+            "Request": 
+            {
+                "VerifiedByUserId": "${verifier.userId}",
+                "IsSuccessful": "${Std.string(success)}",
+                "Comments": "$comment"
+            }
+        }';
+
+        switch (IIQObject.netPost(config, url, postData))
+        {
+            case Success(response):
+                return response.bodyAsString;
+            case Fail(error):
+                return error.message;
+        }
+    }
+
+    /**
+        Verifies this asset.
+    **/
+    public function verify(verifier:IIQUser, success:Bool = true, comment:String = ""):String
+    {
+        return IIQAsset.verifyAssets(config, [this], verifier, success, comment);
+    }
+
+    /**
         Changes the current owner of this device to the given IIQUser.
     **/
     public function changeOwner(user:IIQUser):String
