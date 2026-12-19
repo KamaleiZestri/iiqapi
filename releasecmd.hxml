@@ -11,4 +11,6 @@
 -D HXCPP_M64
 -D HAXE_OUTPUT_FILE=iiqapi
 
+-D no-traces
+
 -cpp build/cmd

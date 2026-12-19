@@ -9,8 +9,6 @@
 
 -lib utest
 -D UTEST_FAILURE_THROW
-#TODO
--D includeHttpTraces
 
 --class-path .
 -lib json2object

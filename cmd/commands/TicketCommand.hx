@@ -24,9 +24,12 @@ class TicketCommand extends Command
         var identifierIsFilter = false;
         var json = false;
 
+        var deleteTicket = false;
+        var unDeleteTicket = false;
+
         var ticketArgsHandler = hxargs.Args.generate([
             @doc("Interprets input as a specific UID instead of search value.")
-            ["--uid"] => function(arg:String) 
+            ["--uid"] => function() 
             {
                 identifierIsUid = true;
             },
@@ -47,6 +50,18 @@ class TicketCommand extends Command
             ["--sort"] => function(style:String) 
             {
                 sort = style;
+            },
+
+            @doc("Deletes selected ticket.")
+            ["--delete"] => function() 
+            {
+                deleteTicket = true;
+            },
+
+            @doc("Undeletes selected ticket.")
+            ["--undelete"] => function() 
+            {
+                unDeleteTicket = true;
             },
 
             // @doc("Many commands")
@@ -112,10 +127,21 @@ class TicketCommand extends Command
         }
 
         var ticket:IIQTicket = ticketOpt.getParameters()[0];
-
-        
         
         //TODO check all switches for what to do.
+
+        if (deleteTicket)
+        {
+            Sys.println(ticket.delete());
+            return;
+        }
+        
+        if (unDeleteTicket)
+        {
+            Sys.println(ticket.undelete());
+            return;
+        }
+
         //if none, just print
 
         if (json)
